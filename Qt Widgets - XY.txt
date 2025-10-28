@@ -1,0 +1,28 @@
+import QtQuick 2.15
+import QtQuick.Window 2.15
+
+Window {
+    width: 640
+    height: 480
+    visible: true
+    title: "Mouse Click Example"
+
+    Rectangle {
+        id: myRectangle
+        width: 200
+        height: 150
+        color: "lightblue"
+        anchors.centerIn: parent
+
+        MouseArea {
+            anchors.fill: parent // Fill the entire rectangle
+            onClicked: {
+                if (mouse.button === Qt.LeftButton) {
+                    console.log("Left mouse button clicked at:", mouse.x, mouse.y);
+                } else if (mouse.button === Qt.RightButton) {
+                    console.log("Right mouse button clicked at:", mouse.x, mouse.y);
+                }
+            }
+        }
+    }
+}

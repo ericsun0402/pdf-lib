@@ -1,0 +1,34 @@
+#include <QtWidgets>
+
+class MyWidget : public QWidget
+{
+    Q_OBJECT
+
+public:
+    MyWidget(QWidget *parent = nullptr) : QWidget(parent)
+    {
+        setMinimumSize(200, 150);
+    }
+
+protected:
+    void mousePressEvent(QMouseEvent *event) override
+    {
+        if (event->button() == Qt::LeftButton) {
+            qDebug() << "Left mouse button pressed at:" << event->pos();
+        } else if (event->button() == Qt::RightButton) {
+            qDebug() << "Right mouse button pressed at:" << event->pos();
+        }
+        // Call the base class implementation to ensure proper event handling
+        QWidget::mousePressEvent(event);
+    }
+};
+
+int main(int argc, char *argv[])
+{
+    QApplication app(argc, argv);
+    MyWidget widget;
+    widget.setWindowTitle("Mouse Click Example");
+    widget.show();
+    return app.exec();
+}
+#include "main.moc" // Required for MOC to process MyWidget
